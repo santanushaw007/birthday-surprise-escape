@@ -1,0 +1,157 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+
+/* Festive Birthday Design System */
+
+@layer base {
+  :root {
+    --background: 240 30% 8%;
+    --foreground: 45 100% 96%;
+
+    --card: 240 25% 12%;
+    --card-foreground: 45 100% 96%;
+
+    --popover: 240 25% 12%;
+    --popover-foreground: 45 100% 96%;
+
+    --primary: 43 96% 58%;
+    --primary-foreground: 240 30% 8%;
+
+    --secondary: 340 82% 65%;
+    --secondary-foreground: 45 100% 96%;
+
+    --muted: 240 20% 18%;
+    --muted-foreground: 240 10% 70%;
+
+    --accent: 280 60% 60%;
+    --accent-foreground: 45 100% 96%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 45 100% 96%;
+
+    --border: 240 20% 25%;
+    --input: 240 20% 25%;
+    --ring: 43 96% 58%;
+
+    --radius: 1rem;
+
+    /* Custom celebration colors */
+    --gold: 43 96% 58%;
+    --gold-light: 45 100% 72%;
+    --rose: 340 82% 65%;
+    --rose-light: 340 90% 78%;
+    --lavender: 280 60% 60%;
+    --cream: 45 100% 96%;
+    --navy: 240 30% 8%;
+    --navy-light: 240 25% 15%;
+
+    /* Gradients */
+    --gradient-gold: linear-gradient(135deg, hsl(43 96% 58%), hsl(35 100% 50%));
+    --gradient-rose: linear-gradient(135deg, hsl(340 82% 65%), hsl(320 80% 55%));
+    --gradient-magic: linear-gradient(135deg, hsl(43 96% 58%), hsl(340 82% 65%), hsl(280 60% 60%));
+    --gradient-night: radial-gradient(ellipse at center, hsl(240 25% 15%) 0%, hsl(240 30% 8%) 100%);
+
+    /* Shadows */
+    --shadow-glow-gold: 0 0 30px hsl(43 96% 58% / 0.4);
+    --shadow-glow-rose: 0 0 30px hsl(340 82% 65% / 0.4);
+    --shadow-soft: 0 10px 40px hsl(0 0% 0% / 0.3);
+  }
+
+  .dark {
+    --background: 240 30% 8%;
+    --foreground: 45 100% 96%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: 'Playfair Display', serif;
+  }
+
+  .font-sans {
+    font-family: 'Poppins', sans-serif;
+  }
+
+  .text-gradient-gold {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-magic {
+    background: var(--gradient-magic);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .bg-gradient-night {
+    background: var(--gradient-night);
+  }
+
+  .glow-gold {
+    box-shadow: var(--shadow-glow-gold);
+  }
+
+  .glow-rose {
+    box-shadow: var(--shadow-glow-rose);
+  }
+
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      hsl(43 96% 58% / 0.3) 50%,
+      transparent 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 20px hsl(43 96% 58% / 0.4); }
+    50% { box-shadow: 0 0 40px hsl(43 96% 58% / 0.7); }
+  }
+
+  @keyframes sparkle {
+    0%, 100% { opacity: 0; transform: scale(0); }
+    50% { opacity: 1; transform: scale(1); }
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+}
